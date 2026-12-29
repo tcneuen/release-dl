@@ -1,0 +1,8 @@
+state.json
+state.json.tmp*
+.release-dl-staging/
+games.json
+downloads/
+.env
+.env.*
+node_modules/
