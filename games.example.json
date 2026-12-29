@@ -1,0 +1,30 @@
+{
+  "outputDir": "./downloads",
+  "exclude": [
+    "*.sha256",
+    "*.sha512",
+    "*.md5",
+    "*.sig",
+    "*.asc",
+    "*.blockmap",
+    "*.zsync",
+    "*CHECKSUMS*",
+    "*SHA256SUMS*"
+  ],
+  "games": [
+    {
+      "name": "example-game",
+      "repo": "owner/example-game"
+    },
+    {
+      "name": "example-with-options",
+      "repo": "owner/another-game",
+      "include": ["*.zip", "*.tar.gz", "*.AppImage"],
+      "exclude": ["*.debug*", "*.pdb"],
+      "prerelease": false,
+      "extract": true,
+      "flatten": true,
+      "enabled": true
+    }
+  ]
+}
