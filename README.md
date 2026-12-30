@@ -8,6 +8,27 @@ Zero-dependency Node.js CLI script that downloads all platform assets from the l
 - System `tar` (built into Windows 10/11 as `bsdtar`, and standard on Linux/macOS; `unzip` is also used for `.zip` on POSIX if available)
 - For private repositories or higher rate limits: `gh auth login` (uses `gh auth token` automatically) or `GITHUB_TOKEN` / `GH_TOKEN` environment variable
 
+## Install
+
+Run one-off without installing:
+
+```bash
+npx github:tcneuen/release-dl --dry-run
+```
+
+Install globally from a release tag:
+
+```bash
+npm install -g github:tcneuen/release-dl#v1.0.0
+release-dl --dry-run
+```
+
+Or download the `.tgz` archive from [GitHub Releases](https://github.com/tcneuen/release-dl/releases) and install it locally:
+
+```bash
+npm install -g ./release-dl-1.0.0.tgz
+```
+
 ## Quick start
 
 1. Copy `games.example.json` to `games.json` (`games.json` is gitignored so your personal game list stays local).
@@ -82,3 +103,15 @@ Tokens are never logged and are never forwarded to cross-origin redirect hosts w
 ```bash
 npm test
 ```
+
+## Cutting a release
+
+1. Bump `"version"` in `package.json` and merge the change to `main`.
+2. Tag the release commit with a matching `vX.Y.Z` tag and push it:
+
+   ```bash
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+
+The release workflow verifies the tag matches `package.json`, runs tests on Linux and Windows (Node 20 & 22), packages the `.tgz` tarball and `SHA256SUMS.txt`, and publishes a GitHub Release with auto-generated notes. Tags containing a hyphen (for example `v1.0.0-rc.1`) are automatically marked as pre-releases.

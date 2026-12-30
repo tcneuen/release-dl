@@ -28,7 +28,11 @@ async function makeZipBuffer(dir, folderName, fileName, content) {
   await fs.mkdir(path.join(src, folderName), { recursive: true });
   await fs.writeFile(path.join(src, folderName, fileName), content);
   const archive = path.join(dir, `arch-${Math.random().toString(36).slice(2)}.zip`);
-  await execFileAsync("tar", ["-a", "-cf", archive, "-C", src, folderName]);
+  if (process.platform === "win32") {
+    await execFileAsync("tar", ["-a", "-cf", archive, "-C", src, folderName]);
+  } else {
+    await execFileAsync("zip", ["-rq", archive, folderName], { cwd: src });
+  }
   return fs.readFile(archive);
 }
 

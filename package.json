@@ -4,12 +4,17 @@
   "private": true,
   "description": "Downloads all OS assets from the latest GitHub releases of selected games for Syncthing syncing.",
   "type": "module",
+  "files": [
+    "src/",
+    "games.example.json",
+    "README.md"
+  ],
   "bin": {
     "release-dl": "./src/cli.js"
   },
   "scripts": {
     "sync": "node src/cli.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20.0.0"
