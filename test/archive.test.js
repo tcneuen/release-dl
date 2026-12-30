@@ -91,7 +91,11 @@ describe("extractArchive", () => {
     await fs.writeFile(path.join(src, "game", "data", "hello.txt"), "zip-content");
 
     const archive = path.join(dir, "game.zip");
-    await execFileAsync("tar", ["-a", "-cf", archive, "-C", src, "game"]);
+    if (process.platform === "win32") {
+      await execFileAsync("tar", ["-a", "-cf", archive, "-C", src, "game"]);
+    } else {
+      await execFileAsync("zip", ["-rq", archive, "game"], { cwd: src });
+    }
 
     const dest = path.join(dir, "out", "game");
     await extractArchive(archive, dest, { flatten: true });

@@ -14,7 +14,7 @@
   },
   "scripts": {
     "sync": "node src/cli.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20.0.0"
